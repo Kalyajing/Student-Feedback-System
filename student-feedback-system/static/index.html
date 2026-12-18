@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Student Feedback Collection System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="portal-header">
+      <div>
+        <h1>ONLINE STUDENT FEEDBACK COLLECTION SYSTEM</h1>
+        <p class="portal-subtitle">Software Testing Mini Project &mdash; Course Feedback Portal</p>
+      </div>
+      <div class="header-actions">
+        <div id="session-pill" class="session-pill hidden">
+          <span id="session-text"></span>
+          <button type="button" id="logout-btn" class="link-btn">Logout</button>
+        </div>
+        <button type="button" id="header-admin-login-btn" class="admin-header-btn">Admin Login</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: LOGIN / REGISTRATION (when logged out) -->
+    <main id="auth-view" class="centered-view">
+      <section class="screen-card auth-card" aria-label="Student Feedback Portal">
+        <div class="screen-banner">STUDENT FEEDBACK PORTAL</div>
+        <div class="screen-body">
+          <div id="login-view">
+            <h2>Welcome back</h2>
+            <p class="muted-text">Sign in to submit your feedback</p>
+
+            <form id="login-form" novalidate>
+              <div class="field">
+                <label for="login-usn">USN / Student ID</label>
+                <input type="text" id="login-usn" placeholder="Enter your student ID" required />
+              </div>
+              <div class="field">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter password" required />
+              </div>
+              <button type="submit" class="primary-btn">LOGIN</button>
+            </form>
+
+            <div class="demo-box">
+              <div class="demo-box-title">Demo Login Credentials</div>
+              <div class="demo-row">
+                <span><strong>Student 1:</strong> <code>1MS22CS001</code> / <code>student123</code></span>
+                <button type="button" id="demo-student-btn" class="text-link">Use</button>
+              </div>
+              <div class="demo-row">
+                <span><strong>Student 2:</strong> <code>1MS22CS002</code> / <code>student123</code></span>
+                <button type="button" id="demo-student2-btn" class="text-link">Use</button>
+              </div>
+              <div class="demo-row">
+                <span><strong>Admin:</strong> <code>admin</code> / <code>admin123</code></span>
+                <button type="button" id="demo-admin-btn" class="text-link">Use</button>
+              </div>
+            </div>
+
+            <div class="screen-footer-links">
+              <button type="button" id="toggle-register-btn" class="text-link">New student? Register</button>
+            </div>
+            <p class="screen-caption">Student login screen</p>
+          </div>
+
+          <div id="register-view" class="hidden">
+            <h2>Create account</h2>
+            <p class="muted-text">Register with your USN to submit feedback</p>
+            <form id="register-form" novalidate>
+              <div class="field">
+                <label for="reg-usn">USN / Student ID</label>
+                <input type="text" id="reg-usn" placeholder="e.g. 1MS22CS045" required />
+              </div>
+              <div class="field">
+                <label for="reg-name">Student Name</label>
+                <input type="text" id="reg-name" placeholder="Enter your full name" required />
+              </div>
+              <div class="field">
+                <label for="reg-password">Password</label>
+                <input type="password" id="reg-password" placeholder="Create password" required />
+              </div>
+              <button type="submit" class="primary-btn">REGISTER</button>
+            </form>
+            <div class="screen-footer-links">
+              <button type="button" id="back-to-login-btn" class="text-link">Back to Student login</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: STUDENT DASHBOARD (only when logged in as student) -->
+    <main id="student-dashboard-view" class="dashboard-grid hidden">
+      <section class="screen-card" aria-label="Submit Feedback">
+        <div class="screen-banner">SUBMIT FEEDBACK</div>
+        <div class="screen-body">
+          <h2>Course feedback</h2>
+          <p class="muted-text">Submitting as <strong id="student-banner-id"></strong></p>
+
+          <form id="feedback-form" novalidate>
+            <div class="field">
+              <label for="course-select">Select course</label>
+              <select id="course-select" required>
+                <option value="">Choose a course</option>
+              </select>
+            </div>
+
+            <div class="rating-row">
+              <label>Teaching clarity</label>
+              <div class="star-group" data-field="teaching_clarity" role="radiogroup" aria-label="Teaching clarity"></div>
+            </div>
+
+            <div class="rating-row">
+              <label>Course content</label>
+              <div class="star-group" data-field="course_content" role="radiogroup" aria-label="Course content"></div>
+            </div>
+
+            <div class="rating-row">
+              <label>Learning facilities</label>
+              <div class="star-group" data-field="learning_facilities" role="radiogroup" aria-label="Learning facilities"></div>
+            </div>
+
+            <div class="field">
+              <label for="feedback-comments">Comments <span class="muted-small">(optional)</span></label>
+              <input type="text" id="feedback-comments" placeholder="Any suggestions for this course..." maxlength="1000" />
+            </div>
+
+            <button type="submit" class="primary-btn">SUBMIT FEEDBACK</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen-card" aria-label="My Submitted Feedback">
+        <div class="screen-banner">MY SUBMITTED FEEDBACK</div>
+        <div class="screen-body">
+          <h2>Your submissions</h2>
+          <p class="muted-text">Courses you have already reviewed</p>
+          <div id="my-feedback-list" class="reports-list compact-list">
+            <p class="muted-text">You haven't submitted any feedback yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: ADMIN DASHBOARD (only when logged in as admin) -->
+    <main id="admin-dashboard-view" class="dashboard-grid hidden">
+      <section class="screen-card" aria-label="Admin Dashboard Overview">
+        <div class="screen-banner">ADMIN DASHBOARD</div>
+        <div class="screen-body">
+          <h2>Feedback overview</h2>
+
+          <div class="kpi-pair">
+            <div class="kpi-tile">
+              <span class="kpi-number" id="stat-responses">00</span>
+              <span class="kpi-label">Responses</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-number" id="stat-courses">06</span>
+              <span class="kpi-label">Courses</span>
+            </div>
+          </div>
+
+          <h3 class="section-label">Average rating by category</h3>
+          <div class="category-bars">
+            <div class="cat-row">
+              <span class="cat-name">Teaching</span>
+              <div class="cat-track"><div class="cat-fill" id="bar-teaching" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-row">
+              <span class="cat-name">Course</span>
+              <div class="cat-track"><div class="cat-fill" id="bar-course" style="width: 0%"></div></div>
+            </div>
+            <div class="cat-row">
+              <span class="cat-name">Facilities</span>
+              <div class="cat-track"><div class="cat-fill" id="bar-facilities" style="width: 0%"></div></div>
+            </div>
+          </div>
+
+          <div class="admin-card-actions">
+            <label class="field-label-small" for="new-subject-name">Add New Subject / Course</label>
+            <form id="admin-add-subject-form" class="add-subject-form" novalidate>
+              <input
+                type="text"
+                id="new-subject-name"
+                placeholder="New subject (e.g. Cloud Computing)"
+                maxlength="100"
+                required
+              />
+              <button type="submit" class="add-subject-btn">+ Add</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen-card" aria-label="Authorized Feedback Reports">
+        <div class="screen-banner">AUTHORIZED FEEDBACK REPORTS</div>
+        <div class="screen-body">
+          <div class="reports-toolbar">
+            <h2>All Student Responses</h2>
+            <div class="modal-actions">
+              <select id="report-filter-course" aria-label="Filter by course">
+                <option value="ALL">All Courses</option>
+              </select>
+              <a href="/api/export" class="export-btn" download>Export CSV</a>
+            </div>
+          </div>
+          <div id="reports-list" class="reports-list compact-list">
+            <p class="muted-text">No feedback records found.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="modal-card admin-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="admin-login-title">Admin Login</h2>
+          <p class="muted-small">Sign in to access the Admin Dashboard</p>
+        </div>
+        <button type="button" id="close-admin-modal-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="admin-login-form" class="admin-modal-form" novalidate>
+        <div class="field">
+          <label for="admin-usn">Admin ID</label>
+          <input type="text" id="admin-usn" value="admin" placeholder="Enter admin ID" required />
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" value="admin123" placeholder="Enter admin password" required />
+        </div>
+        <button type="submit" class="primary-btn">LOGIN AS ADMIN</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
